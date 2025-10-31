@@ -1,0 +1,15 @@
+# Database
+psycopg2-binary>=2.9.9  # PostgreSQL adapter
+SQLAlchemy>=2.0.23     # SQL toolkit and ORM
+alembic>=1.12.1        # Database migrations
+
+# Web Framework
+fastapi>=0.104.1       # FastAPI framework
+uvicorn>=0.24.0       # ASGI server
+python-dotenv>=1.0.0   # Environment variables
+
+# Utilities
+python-multipart>=0.0.6  # Form data handling
+pydantic>=2.4.2         # Data validation
+bcrypt>=4.0.1           # Password hashing
+PyJWT>=2.8.0           # JWT tokens

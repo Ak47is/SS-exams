@@ -1,0 +1,12 @@
+{
+  "database": {
+    "host": "localhost",
+    "port": 5432,
+    "database": "ielts_test",
+    "user": "postgres",
+    "password": "12344123"
+  },
+  "app": {
+    "mode": "production"
+  }
+}
