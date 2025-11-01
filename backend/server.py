@@ -317,6 +317,51 @@ def require_admin_access(request: Request):
     if not check_admin_access(request):
         raise HTTPException(status_code=403, detail="Admin access required")
 
+# System Status and Configuration Endpoints
+@api_router.get("/system/status")
+async def get_system_status():
+    """Get system status including database mode"""
+    return {
+        "status": "running",
+        "database_mode": "postgresql" if db.is_network_mode() else "sqlite", 
+        "network_mode": db.is_network_mode(),
+        "server_time": datetime.now(timezone.utc).isoformat(),
+        "multi_device_support": db.is_network_mode()
+    }
+
+@api_router.post("/admin/toggle-network-mode")
+async def toggle_network_mode(request: Request, enable: bool = True):
+    """Admin only: Toggle between SQLite and PostgreSQL"""
+    require_admin_access(request)
+    
+    try:
+        if enable:
+            db.switch_to_network_mode()
+            message = "Switched to PostgreSQL (network mode) - Multi-device access enabled"
+        else:
+            db.switch_to_local_mode()  
+            message = "Switched to SQLite (local mode) - Single device access"
+        
+        return {
+            "success": True,
+            "message": message,
+            "network_mode": db.is_network_mode(),
+            "database_mode": "postgresql" if db.is_network_mode() else "sqlite"
+        }
+    except Exception as e:
+        logger.error(f"Error toggling network mode: {e}")
+        raise HTTPException(status_code=500, detail=f"Failed to toggle network mode: {str(e)}")
+
+@api_router.get("/system/database-info")
+async def get_database_info():
+    """Get database connection information"""
+    return {
+        "mode": "postgresql" if db.is_network_mode() else "sqlite",
+        "network_capable": True,  # System supports both modes
+        "current_database": "postgresql" if db.is_network_mode() else "sqlite",
+        "multi_device_ready": db.is_network_mode()
+    }
+
 # Utility functions
 def generate_id():
     return str(uuid.uuid4())
