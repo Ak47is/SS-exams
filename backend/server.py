@@ -91,12 +91,24 @@ LISTENING_TRACKS_DIR.mkdir(exist_ok=True)
 # Create the main app without a prefix
 app = FastAPI(title="IELTS Listening Test Platform API")
 
-# Add CORS middleware FIRST (before routes)
+# Add CORS middleware FIRST (before routes) - Enhanced for multi-device access
+cors_origins = os.environ.get('CORS_ORIGINS', '*').split(',')
+if '*' in cors_origins:
+    cors_origins = ["*"]
+else:
+    # Add common local network patterns
+    cors_origins.extend([
+        "http://localhost:3000",
+        "http://127.0.0.1:3000", 
+        "http://192.168.*:3000",
+        "http://10.*:3000"
+    ])
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
-    allow_origins=os.environ.get('CORS_ORIGINS', '*').split(','),
-    allow_methods=["*"],
+    allow_origins=cors_origins,
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["*"],
 )
 
