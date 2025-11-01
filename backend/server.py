@@ -128,13 +128,8 @@ async def log_requests(request: Request, call_next):
 async def db_connection_middleware(request: Request, call_next):
     """Handle database connections for each request"""
     try:
-        if is_network_mode:
-            # Use connection pool for PostgreSQL
-            async with pool.get_connection() as conn:
-                response = await call_next(request)
-        else:
-            # Use SQLite connection
-            response = await call_next(request)
+        # Database connections are handled by the hybrid database factory
+        response = await call_next(request)
         return response
     except Exception as e:
         logger.error(f"Database connection error: {e}")
