@@ -22,3 +22,5 @@ jq>=1.6.0
 typer>=0.9.0
 httpx>=0.24.0
 httpcore>=1.0.0
+psycopg2-binary>=2.9.0
+sqlalchemy>=2.0.0
