@@ -42,16 +42,14 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# Get database mode from configuration
-from config import ConfigurationManager as config
-is_network_mode = config.NETWORK_MODE
+# Get network mode from environment
+from database_factory import db
+is_network_mode = db.is_network_mode()
 logger.info(f"✓ Using {'PostgreSQL' if is_network_mode else 'SQLite'} database in {'NETWORK' if is_network_mode else 'LOCAL'} mode")
 
 # Initialize connection pool if in network mode
-from connection_pool import pool
 if is_network_mode:
-    logger.info("Initializing connection pool for PostgreSQL")
-    pool.initialize()
+    logger.info("✓ PostgreSQL network mode enabled for multi-device access")
 
 # Import initialization functions
 try:
